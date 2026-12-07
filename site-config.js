@@ -866,6 +866,83 @@ window.PARKER_BECKETT_CONFIG = {
       },
       "lyricSheetPath": "assets/documents/youll-have-me-official-lyric-sheet.pdf",
       "openGraphImage": "assets/images/youll-have-me.jpg"
+    },
+    "half-past-ten": {
+      "title": "Half Past Ten",
+      "slug": "half-past-ten",
+      "isrc": "QTAJF2632340",
+      "upc": "721908037263",
+      "releaseType": "standalone_single",
+      "originalReleaseDate": "2026-12-07",
+      "originalReleaseDateDisplay": "December 7, 2026",
+      "albumName": null,
+      "albumReleaseDate": null,
+      "albumReleaseDateDisplay": null,
+      "preAlbumSingle": false,
+      "debutedOnAlbum": false,
+      "standaloneSingle": true,
+      "artworkPath": "assets/images/half-past-ten-cover.webp",
+      "songPagePath": "songs/half-past-ten.html",
+      "streamingLayout": "verified-only",
+      "hyperfollow": "https://distrokid.com/hyperfollow/parkerbeckett/half-past-ten?ref=release",
+      "streaming": {
+        "spotify": "https://open.spotify.com/track/5ytC7VOxpxvrM9w5vFUFG2",
+        "appleMusic": "https://music.apple.com/us/album/half-past-ten/6844259086?i=6844259087",
+        "amazonMusic": "https://music.amazon.com/tracks/B0HV5NCS69/",
+        "youtubeMusic": "https://music.youtube.com/watch?v=UXZg7fXdU30",
+        "pandora": "",
+        "deezer": "",
+        "tidal": ""
+      },
+      "youtubeEmbedUrl": "",
+      "videoThumbnail": "",
+      "lyricsStatus": "complete",
+      "storyStatus": "placeholder",
+      "commentaryStatus": "placeholder",
+      "confirmedCredits": {
+        "musicAndLyrics": "Corey Winfield",
+        "label": "Soul Tech Records"
+      },
+      "lyricSheetPath": "assets/documents/half-past-ten-official-lyric-sheet.pdf",
+      "openGraphImage": "assets/images/half-past-ten-cover.webp"
+    },
+    "my-wife-beat-me-at-fantasy": {
+      "title": "My Wife Beat Me at Fantasy",
+      "slug": "my-wife-beat-me-at-fantasy",
+      "isrc": "QTAJF2632241",
+      "releaseType": "standalone_single",
+      "originalReleaseDate": "2026-12-07",
+      "originalReleaseDateDisplay": "December 7, 2026",
+      "albumName": null,
+      "albumReleaseDate": null,
+      "albumReleaseDateDisplay": null,
+      "preAlbumSingle": false,
+      "debutedOnAlbum": false,
+      "standaloneSingle": true,
+      "artworkPath": "assets/images/my-wife-beat-me-at-fantasy-cover.webp",
+      "songPagePath": "songs/my-wife-beat-me-at-fantasy.html",
+      "streamingLayout": "verified-only",
+      "hyperfollow": "https://distrokid.com/hyperfollow/parkerbeckett/my-wife-beat-me-at-fantasy?ref=release",
+      "streaming": {
+        "spotify": "https://open.spotify.com/album/4zPxS8A2GhSv5CsO0Cug9q",
+        "appleMusic": "https://music.apple.com/us/album/my-wife-beat-me-at-fantasy/6844260385?i=6844260386",
+        "amazonMusic": "https://music.amazon.com/tracks/B0HV5V74CG/",
+        "youtubeMusic": "https://music.youtube.com/watch?v=5zh7xxHyG6Y",
+        "pandora": "",
+        "deezer": "",
+        "tidal": ""
+      },
+      "youtubeEmbedUrl": "",
+      "videoThumbnail": "",
+      "lyricsStatus": "complete",
+      "storyStatus": "placeholder",
+      "commentaryStatus": "placeholder",
+      "confirmedCredits": {
+        "musicAndLyrics": "Corey Winfield",
+        "label": "Soul Tech Records"
+      },
+      "lyricSheetPath": "assets/documents/my-wife-beat-me-at-fantasy-official-lyric-sheet.pdf",
+      "openGraphImage": "assets/images/my-wife-beat-me-at-fantasy-cover.webp"
     }
   },
   "version": "1.4"
