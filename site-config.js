@@ -943,6 +943,45 @@ window.PARKER_BECKETT_CONFIG = {
       },
       "lyricSheetPath": "assets/documents/my-wife-beat-me-at-fantasy-official-lyric-sheet.pdf",
       "openGraphImage": "assets/images/my-wife-beat-me-at-fantasy-cover.webp"
+    },
+    "happy-tears": {
+      "title": "Happy Tears",
+      "slug": "happy-tears",
+      "isrc": "QTAJK2650367",
+      "releaseType": "standalone_single",
+      "originalReleaseDate": "2026-12-15",
+      "originalReleaseDateDisplay": "December 15, 2026",
+      "albumName": null,
+      "albumReleaseDate": null,
+      "albumReleaseDateDisplay": null,
+      "preAlbumSingle": false,
+      "debutedOnAlbum": false,
+      "standaloneSingle": true,
+      "artworkPath": "assets/images/happy-tears-cover.webp",
+      "songPagePath": "songs/happy-tears.html",
+      "streamingLayout": "verified-only",
+      "hyperfollow": "https://distrokid.com/hyperfollow/parkerbeckett/happy-tears?ref=release",
+      "streaming": {
+        "spotify": "https://open.spotify.com/track/253QHd3QK0a5dveCcoJ4Bx",
+        "appleMusic": "https://music.apple.com/us/album/happy-tears/6847374493?i=6847374494",
+        "amazonMusic": "https://music.amazon.com/tracks/B0HW68VZR2/",
+        "youtubeMusic": "https://music.youtube.com/watch?v=Q4YscS0OKVY",
+        "pandora": "",
+        "deezer": "",
+        "tidal": ""
+      },
+      "youtubeEmbedUrl": "",
+      "videoThumbnail": "",
+      "lyricsStatus": "complete",
+      "storyStatus": "placeholder",
+      "commentaryStatus": "placeholder",
+      "confirmedCredits": {
+        "lyrics": "Corey Winfield",
+        "label": "Soul Tech Records"
+      },
+      "lyricSheetPath": "",
+      "openGraphImage": "assets/images/happy-tears-cover.webp",
+      "upc": "722032274227"
     }
   },
   "version": "1.4"
