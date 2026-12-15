@@ -30,10 +30,11 @@ expected={
 'fort-smith':('Fort Smith','QTAF82628728','standalone_single','2026-11-18'),
 'half-past-ten':('Half Past Ten','QTAJF2632340','standalone_single','2026-12-07'),
 'my-wife-beat-me-at-fantasy':('My Wife Beat Me at Fantasy','QTAJF2632241','standalone_single','2026-12-07'),
+'happy-tears':('Happy Tears','QTAJK2650367','standalone_single','2026-12-15'),
 }
 album=['aware','looks-fine-to-me','dead-end','merrily','no-return','after-all','movies','bubblegum-tuesday','sorry','on-air','what-have-i-done','blue-light','normal','i-was-the-island','seattle']
 pre={'merrily','looks-fine-to-me','no-return','aware'}
-standalone={'bad-idea-tourettes','run-it-straight','already-in','smile-bigger','youll-have-me','fort-smith','half-past-ten','my-wife-beat-me-at-fantasy'}
+standalone={'bad-idea-tourettes','run-it-straight','already-in','smile-bigger','youll-have-me','fort-smith','half-past-ten','my-wife-beat-me-at-fantasy','happy-tears'}
 internal_docs={'README.md','CHANGELOG.md','AUDIT_REPORT.md','CONTENT_STATUS.md','audit_site.py'}
 platforms={'spotify','appleMusic','amazonMusic','youtubeMusic','pandora','deezer','tidal'}
 
@@ -47,7 +48,7 @@ else:
     except Exception as exc: errors.append(f'site-config.js: invalid JSON object: {exc}'); config={}
 if config.get('version')!='1.4': errors.append('site-config.js: version is not 1.4')
 songs=config.get('songs',{})
-if set(songs)!=set(expected): errors.append(f'site-config.js: expected 23 songs, found {len(songs)}')
+if set(songs)!=set(expected): errors.append(f'site-config.js: expected 24 songs, found {len(songs)}')
 isrcs=[]
 for slug,(title,isrc,rtype,date) in expected.items():
     item=songs.get(slug,{})
@@ -59,8 +60,8 @@ for slug,(title,isrc,rtype,date) in expected.items():
     if item.get('releaseType')!=rtype: errors.append(f'site-config.js: {slug} release type mismatch')
     if item.get('originalReleaseDate')!=date: errors.append(f'site-config.js: {slug} release date mismatch')
     if item.get('lyricsStatus')!='complete': errors.append(f'site-config.js: {slug} lyrics not marked complete')
-    if not re.fullmatch(r'[A-Z]{2}[A-Z0-9]{3}\d{7}',item.get('isrc','')): errors.append(f'site-config.js: malformed ISRC for {slug}')
-    isrcs.append(item.get('isrc'))
+    if isrc is not None and not re.fullmatch(r'[A-Z]{2}[A-Z0-9]{3}\d{7}',item.get('isrc','')): errors.append(f'site-config.js: malformed ISRC for {slug}')
+    if item.get('isrc'): isrcs.append(item['isrc'])
     if set(item.get('streaming',{}))!=platforms: errors.append(f'site-config.js: {slug} streaming platform set mismatch')
     for platform,url in item.get('streaming',{}).items():
         if url and not re.match(r'^https://',url): errors.append(f'site-config.js: {slug}/{platform} populated URL is not HTTPS')
@@ -139,7 +140,7 @@ for slug,(title,isrc,rtype,date) in expected.items():
     lyrics=soup.select_one('.lyrics-text')
     if not lyrics or len(lyrics.get_text(' ',strip=True))<150: errors.append(f'{slug}: lyrics missing or replaced by placeholder')
     release=' '.join(soup.select_one('.song-hero').stripped_strings)
-    if isrc not in release: errors.append(f'{slug}: ISRC missing from release block')
+    if isrc is not None and isrc not in release: errors.append(f'{slug}: ISRC missing from release block')
     if rtype=='single_later_included_on_album' and not all(x in release for x in ('Original single release','Later included on','The Forecast','June 26, 2026')): errors.append(f'{slug}: incomplete pre-album release history')
     if rtype=='album_track' and not all(x in release for x in ('Original release','Release','The Forecast','June 26, 2026')): errors.append(f'{slug}: incorrect album-debut release block')
     if rtype=='standalone_single' and ('Standalone single' not in release or 'Release date' not in release or 'The Forecast' in release): errors.append(f'{slug}: incorrect standalone release block')
@@ -183,8 +184,8 @@ for slug in standalone:
 if len(forecast.select('.release-note'))!=15: errors.append('the-forecast.html: release labels not present for all 15 tracks')
 music=BeautifulSoup((root/'music.html').read_text(encoding='utf-8'),'html.parser')
 chron=[a.get('href') for a in music.select('.chronology-row')]
-expected_chron=['songs/merrily.html','songs/bad-idea-tourettes.html','songs/looks-fine-to-me.html','songs/no-return.html','songs/aware.html','the-forecast.html','songs/run-it-straight.html','songs/already-in.html','songs/smile-bigger.html','songs/youll-have-me.html','songs/fort-smith.html','songs/half-past-ten.html','songs/my-wife-beat-me-at-fantasy.html']
-if chron!=expected_chron: errors.append('music.html: thirteen-entry chronology mismatch')
+expected_chron=['songs/merrily.html','songs/bad-idea-tourettes.html','songs/looks-fine-to-me.html','songs/no-return.html','songs/aware.html','the-forecast.html','songs/run-it-straight.html','songs/already-in.html','songs/smile-bigger.html','songs/youll-have-me.html','songs/fort-smith.html','songs/half-past-ten.html','songs/my-wife-beat-me-at-fantasy.html','songs/happy-tears.html']
+if chron!=expected_chron: errors.append('music.html: fourteen-entry chronology mismatch')
 
 # Videos page uses central config and has no hardcoded external embed.
 video=BeautifulSoup((root/'videos.html').read_text(encoding='utf-8'),'html.parser')
@@ -213,7 +214,7 @@ for js in ['site-config.js','script.js','song-page.js','videos-page.js']:
     if result.returncode: errors.append(f'{js}: JavaScript syntax error ({result.stderr.strip()})')
 
 print(f'Audited {len(html_files)} HTML pages, {len(expected)} recordings, 4 JavaScript files, sitemap, robots, assets, and content states.')
-print('Verified 4 pre-album singles, 11 album-debut tracks, 8 standalone singles, and exactly 15 The Forecast tracks.')
+print('Verified 4 pre-album singles, 11 album-debut tracks, 9 standalone singles, and exactly 15 The Forecast tracks.')
 if warnings:
     print('\nWarnings:')
     for item in sorted(set(warnings)): print(' -',item)
