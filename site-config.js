@@ -982,6 +982,45 @@ window.PARKER_BECKETT_CONFIG = {
       "lyricSheetPath": "",
       "openGraphImage": "assets/images/happy-tears-cover.webp",
       "upc": "722032274227"
+    },
+    "this-is-what-christmas-sounds-like": {
+      "title": "This Is What Christmas Sounds Like",
+      "slug": "this-is-what-christmas-sounds-like",
+      "isrc": "QTAJR2639644",
+      "releaseType": "standalone_single",
+      "originalReleaseDate": "2026-12-24",
+      "originalReleaseDateDisplay": "December 24, 2026",
+      "albumName": null,
+      "albumReleaseDate": null,
+      "albumReleaseDateDisplay": null,
+      "preAlbumSingle": false,
+      "debutedOnAlbum": false,
+      "standaloneSingle": true,
+      "artworkPath": "assets/images/this-is-what-christmas-sounds-like-cover.webp",
+      "songPagePath": "songs/this-is-what-christmas-sounds-like.html",
+      "streamingLayout": "verified-only",
+      "hyperfollow": "https://distrokid.com/hyperfollow/parkerbeckett/this-is-what-christmas-sounds-like?ref=release",
+      "streaming": {
+        "spotify": "https://open.spotify.com/track/6XbNe2K8GOdiKSNdx1PCNw",
+        "appleMusic": "https://music.apple.com/us/album/this-is-what-christmas-sounds-like/6851917287?i=6851917288",
+        "amazonMusic": "https://music.amazon.com/tracks/B0HXPQLXTW/",
+        "youtubeMusic": "https://music.youtube.com/watch?v=y1aSFalR9GI",
+        "pandora": "",
+        "deezer": "",
+        "tidal": ""
+      },
+      "youtubeEmbedUrl": "",
+      "videoThumbnail": "",
+      "lyricsStatus": "complete",
+      "storyStatus": "approved",
+      "commentaryStatus": "placeholder",
+      "confirmedCredits": {
+        "lyrics": "Corey Winfield",
+        "label": "Soul Tech Records"
+      },
+      "lyricSheetPath": "",
+      "openGraphImage": "assets/images/this-is-what-christmas-sounds-like-cover.webp",
+      "upc": "722198416486"
     }
   },
   "version": "1.4"
