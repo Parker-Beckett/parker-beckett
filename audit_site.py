@@ -32,10 +32,11 @@ expected={
 'my-wife-beat-me-at-fantasy':('My Wife Beat Me at Fantasy','QTAJF2632241','standalone_single','2026-12-07'),
 'happy-tears':('Happy Tears','QTAJK2650367','standalone_single','2026-12-15'),
 'this-is-what-christmas-sounds-like':('This Is What Christmas Sounds Like','QTAJR2639644','standalone_single','2026-12-24'),
+'time-machine-in-dallas':('Time Machine In Dallas','QTAJU2670692','standalone_single','2026-12-30'),
 }
 album=['aware','looks-fine-to-me','dead-end','merrily','no-return','after-all','movies','bubblegum-tuesday','sorry','on-air','what-have-i-done','blue-light','normal','i-was-the-island','seattle']
 pre={'merrily','looks-fine-to-me','no-return','aware'}
-standalone={'bad-idea-tourettes','run-it-straight','already-in','smile-bigger','youll-have-me','fort-smith','half-past-ten','my-wife-beat-me-at-fantasy','happy-tears','this-is-what-christmas-sounds-like'}
+standalone={'bad-idea-tourettes','run-it-straight','already-in','smile-bigger','youll-have-me','fort-smith','half-past-ten','my-wife-beat-me-at-fantasy','happy-tears','this-is-what-christmas-sounds-like','time-machine-in-dallas'}
 internal_docs={'README.md','CHANGELOG.md','AUDIT_REPORT.md','CONTENT_STATUS.md','audit_site.py'}
 platforms={'spotify','appleMusic','amazonMusic','youtubeMusic','pandora','deezer','tidal'}
 
@@ -49,7 +50,7 @@ else:
     except Exception as exc: errors.append(f'site-config.js: invalid JSON object: {exc}'); config={}
 if config.get('version')!='1.4': errors.append('site-config.js: version is not 1.4')
 songs=config.get('songs',{})
-if set(songs)!=set(expected): errors.append(f'site-config.js: expected 25 songs, found {len(songs)}')
+if set(songs)!=set(expected): errors.append(f'site-config.js: expected 26 songs, found {len(songs)}')
 isrcs=[]
 for slug,(title,isrc,rtype,date) in expected.items():
     item=songs.get(slug,{})
@@ -125,7 +126,9 @@ for slug,(title,isrc,rtype,date) in expected.items():
     soup=BeautifulSoup(file.read_text(encoding='utf-8'),'html.parser')
     main=soup.select_one(f'main.song-page[data-song-slug="{slug}"]')
     if not main: errors.append(f'{slug}: missing song-page slug'); continue
-    sections=['song-hero','song-streaming','song-video','song-body','song-details','share-row','song-next']
+    sections=['song-hero','song-streaming','song-body','song-details','share-row','song-next']
+    if songs[slug].get('youtubeEmbedUrl'): sections.insert(2,'song-video')
+    elif soup.select('.song-video'): errors.append(f'{slug}: video section shown without a released video')
     children=[c for c in main.children if getattr(c,'name',None)]
     positions=[]
     for cls in sections:
@@ -136,7 +139,8 @@ for slug,(title,isrc,rtype,date) in expected.items():
     if positions!=sorted(positions): errors.append(f'{slug}: standardized section order is incorrect')
     details=soup.select('.song-details .detail-card')
     headings=[x.select_one('.eyebrow').get_text(' ',strip=True) for x in details if x.select_one('.eyebrow')]
-    if headings!=['Story Behind the Song','Commentary','Credits']: errors.append(f'{slug}: editorial/credits order mismatch ({headings})')
+    if not headings or headings[-1]!='Credits' or any(h not in ['Story Behind the Song','Commentary','Credits'] for h in headings): errors.append(f'{slug}: editorial/credits order mismatch ({headings})')
+    if soup.select('[data-content-status=story-placeholder], [data-content-status=commentary-placeholder]'): errors.append(f'{slug}: unfinished editorial placeholder shown')
     if soup.select('.song-body aside'): errors.append(f'{slug}: duplicate editorial aside remains in lyrics section')
     lyrics=soup.select_one('.lyrics-text')
     if not lyrics or len(lyrics.get_text(' ',strip=True))<150: errors.append(f'{slug}: lyrics missing or replaced by placeholder')
@@ -154,7 +158,7 @@ for slug,(title,isrc,rtype,date) in expected.items():
     stream=soup.select_one('[data-streaming-links]')
     if not stream: errors.append(f'{slug}: streaming mount missing')
     frame=soup.select_one('[data-video-frame]')
-    if not frame or not frame.get('title'): errors.append(f'{slug}: video frame/title missing')
+    if songs[slug].get('youtubeEmbedUrl') and (not frame or not frame.get('title')): errors.append(f'{slug}: released video frame/title missing')
     if frame and frame.get('src'): errors.append(f'{slug}: static iframe src should come only from site-config.js')
     if len(soup.select('.song-next'))!=1 or len(soup.select('.song-next a'))<1: errors.append(f'{slug}: related songs missing')
 
@@ -185,14 +189,32 @@ for slug in standalone:
 if len(forecast.select('.release-note'))!=15: errors.append('the-forecast.html: release labels not present for all 15 tracks')
 music=BeautifulSoup((root/'music.html').read_text(encoding='utf-8'),'html.parser')
 chron=[a.get('href') for a in music.select('.chronology-row')]
-expected_chron=['songs/merrily.html','songs/bad-idea-tourettes.html','songs/looks-fine-to-me.html','songs/no-return.html','songs/aware.html','the-forecast.html','songs/run-it-straight.html','songs/already-in.html','songs/smile-bigger.html','songs/youll-have-me.html','songs/fort-smith.html','songs/half-past-ten.html','songs/my-wife-beat-me-at-fantasy.html','songs/happy-tears.html','songs/this-is-what-christmas-sounds-like.html']
-if chron!=expected_chron: errors.append('music.html: fifteen-entry chronology mismatch')
+expected_chron=['songs/merrily.html','songs/bad-idea-tourettes.html','songs/looks-fine-to-me.html','songs/no-return.html','songs/aware.html','the-forecast.html','songs/run-it-straight.html','songs/already-in.html','songs/smile-bigger.html','songs/youll-have-me.html','songs/fort-smith.html','songs/half-past-ten.html','songs/my-wife-beat-me-at-fantasy.html','songs/happy-tears.html','songs/this-is-what-christmas-sounds-like.html','songs/time-machine-in-dallas.html']
+if chron!=expected_chron: errors.append('music.html: sixteen-entry chronology mismatch')
 
 # Videos page uses central config and has no hardcoded external embed.
 video=BeautifulSoup((root/'videos.html').read_text(encoding='utf-8'),'html.parser')
 scripts=[x.get('src') for x in video.find_all('script',src=True)]
 if 'site-config.js' not in scripts or 'videos-page.js' not in scripts: errors.append('videos.html: centralized video scripts missing')
 if video.select('iframe[src]'): errors.append('videos.html: hardcoded video URL present')
+
+# Singles and removal of public layout placeholders.
+singles_page=BeautifulSoup((root/'singles.html').read_text(encoding='utf-8'),'html.parser')
+rows=singles_page.select('.single-row')
+expected_singles=sorted([s for s in songs.values() if s.get('standaloneSingle') or s.get('preAlbumSingle')],key=lambda s:(s['originalReleaseDate'],s['title'].casefold()))
+if [r.get('data-single-slug') for r in rows]!=[s['slug'] for s in expected_singles]: errors.append('singles.html: releases missing or out of order')
+for row,item in zip(rows,expected_singles):
+    if not any(a.get('href')==item['streaming']['youtubeMusic'] for a in row.select('a')): errors.append(f"singles.html: YouTube Music link mismatch ({item['slug']})")
+for file in html_files:
+    page=BeautifulSoup(file.read_text(encoding='utf-8'),'html.parser')
+    nav=page.select_one('#site-nav')
+    if not nav or not any(a.get('href','').endswith('singles.html') for a in nav.select('a')): errors.append(f'{file.name}: Singles navigation missing')
+    if nav and any(a.get_text(strip=True)=='Journal' for a in nav.select('a')): errors.append(f'{file.name}: Journal navigation remains')
+    text=page.get_text(' ',strip=True).lower()
+    for phrase in ('every song gets its own room','official visual coming soon','visual archive pending','not a promotional extension','occupy different spaces'):
+        if phrase in text: errors.append(f'{file.name}: removed placeholder language remains ({phrase})')
+if (root/'journal.html').exists(): errors.append('Journal page still present')
+if '/journal.html /singles.html 301' not in (root/'_redirects').read_text(): errors.append('Journal redirect missing')
 
 # Source lyric document links, when any are added.
 for file in html_files:
@@ -210,12 +232,12 @@ for file in html_files:
     if url not in sitemap: errors.append(f'sitemap.xml: missing {url}')
 robots=(root/'robots.txt').read_text(encoding='utf-8')
 if 'User-agent:' not in robots or 'Sitemap: https://parkerbeckett.com/sitemap.xml' not in robots: errors.append('robots.txt: invalid or sitemap missing')
-for js in ['site-config.js','script.js','song-page.js','videos-page.js']:
+for js in ['site-config.js','script.js','song-page.js','videos-page.js','singles-page.js']:
     result=subprocess.run(['node','--check',str(root/js)],capture_output=True,text=True)
     if result.returncode: errors.append(f'{js}: JavaScript syntax error ({result.stderr.strip()})')
 
-print(f'Audited {len(html_files)} HTML pages, {len(expected)} recordings, 4 JavaScript files, sitemap, robots, assets, and content states.')
-print('Verified 4 pre-album singles, 11 album-debut tracks, 10 standalone singles, and exactly 15 The Forecast tracks.')
+print(f'Audited {len(html_files)} HTML pages, {len(expected)} recordings, 5 JavaScript files, sitemap, robots, assets, and content states.')
+print('Verified 4 pre-album singles, 11 album-debut tracks, 11 standalone singles, and exactly 15 The Forecast tracks.')
 if warnings:
     print('\nWarnings:')
     for item in sorted(set(warnings)): print(' -',item)
