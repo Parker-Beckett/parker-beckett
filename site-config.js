@@ -1021,6 +1021,45 @@ window.PARKER_BECKETT_CONFIG = {
       "lyricSheetPath": "",
       "openGraphImage": "assets/images/this-is-what-christmas-sounds-like-cover.webp",
       "upc": "722198416486"
+    },
+    "time-machine-in-dallas": {
+      "title": "Time Machine In Dallas",
+      "slug": "time-machine-in-dallas",
+      "isrc": "QTAJU2670692",
+      "releaseType": "standalone_single",
+      "originalReleaseDate": "2026-12-30",
+      "originalReleaseDateDisplay": "December 30, 2026",
+      "albumName": null,
+      "albumReleaseDate": null,
+      "albumReleaseDateDisplay": null,
+      "preAlbumSingle": false,
+      "debutedOnAlbum": false,
+      "standaloneSingle": true,
+      "artworkPath": "assets/images/time-machine-in-dallas-cover.webp",
+      "songPagePath": "songs/time-machine-in-dallas.html",
+      "streamingLayout": "verified-only",
+      "hyperfollow": "https://distrokid.com/hyperfollow/parkerbeckett/time-machine-in-dallas?ref=release",
+      "streaming": {
+        "spotify": "https://open.spotify.com/track/2kEezacuUvxeo2T4B2CbTE",
+        "appleMusic": "https://music.apple.com/us/album/time-machine-in-dallas-single/6854329341",
+        "amazonMusic": "https://music.amazon.com/tracks/B0HYG6W5NR/",
+        "youtubeMusic": "https://music.youtube.com/watch?v=a5tyqa7qmu4",
+        "pandora": "",
+        "deezer": "",
+        "tidal": ""
+      },
+      "youtubeEmbedUrl": "",
+      "videoThumbnail": "",
+      "lyricsStatus": "complete",
+      "storyStatus": "approved",
+      "commentaryStatus": "placeholder",
+      "confirmedCredits": {
+        "lyrics": "Corey Winfield",
+        "label": "Soul Tech Records"
+      },
+      "lyricSheetPath": "",
+      "openGraphImage": "assets/images/time-machine-in-dallas-cover.webp",
+      "upc": "722264280928"
     }
   },
   "version": "1.4"
